@@ -5,12 +5,13 @@ const config = require('./config');
 
 const PUERTO = Number(process.env.PORT || 3000);
 const pool = crearPool();
+const app = crearApp(config, pool);
 
-(async () => {
+async function iniciar() {
   try {
     await pool.query('SELECT 1');
     const r = await crearModeloAdministradores(pool).asegurarInicial(config.adminInicial);
-    crearApp(config, pool).listen(PUERTO, () => {
+    app.listen(PUERTO, () => {
       console.log(`MediPuente en http://localhost:${PUERTO}`);
       console.log('Base de datos conectada');
       if (r === 'creado') console.log(`Administrador inicial creado: ${config.adminInicial.nombre} (${config.adminInicial.identificador})`);
@@ -21,4 +22,10 @@ const pool = crearPool();
     console.error('Revisa DATABASE_URL, que Supabase esté disponible y que hayas aplicado bd/medipuente.sql.');
     process.exit(1);
   }
-})();
+}
+
+if (require.main === module) {
+  iniciar();
+}
+
+module.exports = { app, pool, iniciar };

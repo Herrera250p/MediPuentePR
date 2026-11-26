@@ -82,7 +82,24 @@ public/                   La página web (HTML, CSS y JavaScript)
 ```
 
 ## 8. Despliegue en Vercel
-Importa el repositorio en Vercel y configura `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_INITIAL_NAME`, `ADMIN_INITIAL_ID` y `ADMIN_INITIAL_PASSWORD` en las variables de entorno del proyecto. Copia `DATABASE_URL` desde Supabase **Connect → Transaction pooler**. Nunca publiques `.env` ni la contraseña de la base de datos.
+### Supabase
+1. Crea un proyecto nuevo en Supabase.
+2. En Supabase abre **Connect**, usa **Transaction pooler** y copia el URI PostgreSQL con la contraseña real.
+3. Ejecuta el contenido de `bd/medipuente.sql` en **SQL Editor** para crear las tablas.
+
+### GitHub y Vercel
+1. Guarda el proyecto en un repositorio público o privado de GitHub; `.env` no debe subirse (ya está excluido por `.gitignore`).
+2. En Vercel selecciona **Add New → Project** y importa el repositorio.
+3. Configura **Root Directory** como la carpeta `medipuente` si el repositorio contiene más proyectos.
+4. En **Environment Variables** agrega:
+   - `DATABASE_URL`: URI del Transaction pooler de Supabase.
+   - `SESSION_SECRET`: una cadena aleatoria de al menos 32 caracteres.
+   - `NODE_ENV`: `production`.
+   - `ADMIN_INITIAL_NAME`, `ADMIN_INITIAL_ID` y `ADMIN_INITIAL_PASSWORD`: opcionales, pero deben configurarse juntos la primera vez.
+5. Despliega con **Deploy**.
+6. Comprueba `https://TU-DOMINIO.vercel.app/api/health`.
+
+El proyecto incluye `api/index.js` y `vercel.json` para ejecutar Express como función serverless. Vercel no necesita el puerto ni el comando `npm start`; usa las variables anteriores en cada entorno (Production, Preview y Development).
 
 ## 9. Seguridad incluida
 - Contraseñas cifradas con bcrypt (nunca se guardan ni se devuelven en texto plano).
