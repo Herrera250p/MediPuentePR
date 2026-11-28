@@ -1,4 +1,13 @@
-# MediPuente – Servidor (Node.js + Express + Supabase PostgreSQL)
+Nombres del equipo 
+Anguiano Morales Karla Adriana
+Cruz Garfias Fatima
+Franco Martinez Francisco Guadalupe
+Herrera Martinez Erick
+
+
+
+
+
 
 API REST y página web de **MediPuente – Enlace de medicamentos**. Tres roles: **usuario**, **clínica** y **administrador**.
 
